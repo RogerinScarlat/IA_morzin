@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quando a tecnologia começa a pensar por nós? | IA Degenerativa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Cabeçalho fixo com barra de progresso e indicador secreto de controle da IA -->
+<header class="top-header">
+    <div class="header-inner">
+        <div class="brand">
+            <span class="brand-dot"></span>
+            <span class="brand-title">IA DEGENERATIVA</span>
+        </div>
+
+        <div class="progress-wrapper" aria-label="Progresso da experiência">
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <span id="step-indicator" class="step-label">Início</span>
+        </div>
+
+        <div id="ai-status-badge" class="ai-badge hidden" aria-live="polite">
+            <span class="ai-pulse"></span>
+            <span id="ai-status-text">Assistente IA: Observando</span>
+        </div>
+    </div>
+</header>
+
+<!-- Aviso flutuante quando a IA interfere na tela -->
+<div id="ai-override-banner" class="ai-banner hidden" role="status" aria-live="assertive">
+    <span class="ai-banner-icon">⚡</span>
+    <span id="ai-banner-message">A IA já decidiu isso para você economizar tempo.</span>
+</div>
+
+<!-- Container principal das etapas -->
+<main id="app-container" class="app-container">
+
+    <!-- TELA 0: INÍCIO -->
+    <section id="screen-home" class="screen active">
+        <div class="hero-card">
+            <span class="eyebrow">EXPERIÊNCIA INTERATIVA</span>
+            <h1 class="hero-title">Quando a tecnologia começa a pensar por nós?</h1>
+            <p class="hero-subtitle">
+                A Inteligência Artificial pode acelerar tarefas, mas o que acontece com a nossa criatividade, memória e pensamento crítico quando deixamos que ela faça tudo no nosso lugar?
+            </p>
+            <div class="hero-meta">
+                <span>⏱ Duração: ~3 minutos</span>
+                <span>🧠 6 etapas interativas</span>
+                <span>📊 Votação ao vivo da feira</span>
+            </div>
+            <button id="btn-start" class="btn btn-primary btn-lg">
+                Iniciar Experiência →
+            </button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 1: TESTE DE DEPENDÊNCIA -->
+    <section id="screen-quiz" class="screen">
+        <div class="section-header">
+            <span class="section-tag">Etapa 1 de 6</span>
+            <h2>Quanto você depende da IA?</h2>
+            <p>Responda com sinceridade como você age no seu dia a dia.</p>
+        </div>
+
+        <div id="quiz-box" class="card">
+            <div class="quiz-top">
+                <span id="quiz-progress" class="badge">Pergunta 1 de 5</span>
+                <button id="btn-quiz-ai-shortcut" class="btn btn-ai-tempt btn-sm">
+                    ✨ Deixar a IA responder por mim
+                </button>
+            </div>
+            <h3 id="quiz-question" class="quiz-question">Carregando pergunta...</h3>
+            <div id="quiz-options" class="options-grid">
+                <!-- Opções injetadas pelo script.js -->
+            </div>
+        </div>
+
+        <!-- Resultado do Teste -->
+        <div id="quiz-result" class="card result-card hidden">
+            <span class="badge">Resultado do seu perfil</span>
+            <div class="score-display">
+                <span id="quiz-score-number" class="score-number">0%</span>
+                <span class="score-caption">Índice de Dependência de IA</span>
+            </div>
+            <h3 id="quiz-profile-title" class="result-title">Perfil</h3>
+            <p id="quiz-profile-desc" class="result-desc"></p>
+            <div class="actions-row">
+                <button id="btn-to-challenges" class="btn btn-primary btn-lg">
+                    Ir para o Desafio Humano vs. IA →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: DESAFIO HUMANO VS. IA -->
+    <section id="screen-challenges" class="screen">
+        <div class="section-header">
+            <span class="section-tag">Etapa 2 de 6</span>
+            <h2>Desafio Humano vs. IA</h2>
+            <p>Tente resolver primeiro por conta própria e depois compare com o que a IA faria.</p>
+        </div>
+
+        <div class="card challenge-card">
+            <div class="challenge-top">
+                <span id="challenge-progress" class="badge">Desafio 1 de 3</span>
+                <span id="challenge-skill-tag" class="skill-pill">Criatividade</span>
+            </div>
+
+            <h3 id="challenge-title" class="challenge-title">Título do desafio</h3>
+            <p id="challenge-prompt" class="challenge-prompt">Enunciado do desafio...</p>
+
+            <div id="challenge-input-area" class="input-area">
+                <label for="challenge-input" class="input-label">Sua resposta:</label>
+                <textarea
+                        id="challenge-input"
+                        class="text-input"
+                        rows="3"
+                        placeholder="Digite sua ideia aqui antes de ver a resposta da IA..."
+                ></textarea>
+
+                <div class="actions-row split">
+                    <button id="btn-challenge-submit" class="btn btn-primary">
+                        Comparar com a IA
+                    </button>
+                    <button id="btn-challenge-ai-do" class="btn btn-ai-tempt">
+                        ✨ Estou com preguiça: deixar a IA fazer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Comparação lado a lado -->
+            <div id="challenge-comparison" class="comparison-grid hidden">
+                <div class="comparison-box human-box">
+                    <h4>👤 Sua Resposta</h4>
+                    <p id="user-answer-display"></p>
+                </div>
+                <div class="comparison-box ai-box">
+                    <h4>🤖 Resposta da IA</h4>
+                    <p id="ai-answer-display" class="typing-text"></p>
+                </div>
+            </div>
+
+            <p id="challenge-feedback" class="challenge-feedback hidden"></p>
+
+            <div id="challenge-next-wrap" class="actions-row hidden">
+                <button id="btn-challenge-next" class="btn btn-primary btn-lg">
+                    Próximo Desafio →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: O QUE PODEMOS PERDER? -->
+    <section id="screen-skills" class="screen">
+        <div class="section-header">
+            <span class="section-tag">Etapa 3 de 6</span>
+            <h2>O que podemos perder?</h2>
+            <p>Clique nos cartões abaixo para descobrir como o excesso de automação afeta cada habilidade humana.</p>
+        </div>
+
+        <div class="ai-shortcut-bar">
+            <button id="btn-skills-ai-skip" class="btn btn-ai-tempt">
+                ✨ Não quero ler: deixar a IA resumir tudo e avançar
+            </button>
+        </div>
+
+        <div id="skills-grid" class="skills-grid">
+            <article class="skill-card" data-skill="criatividade" tabindex="0">
+                <div class="skill-icon">🎨</div>
+                <h3>Criatividade</h3>
+                <p class="skill-short">Criar ideias próprias e originais.</p>
+                <div class="skill-detail">
+                    Quando pedimos sempre o primeiro rascunho para a IA, deixamos de treinar o cérebro para conectar ideias novas e pensar fora do padrão.
+                </div>
+            </article>
+
+            <article class="skill-card" data-skill="pensamento-critico" tabindex="0">
+                <div class="skill-icon">🔍</div>
+                <h3>Pensamento Crítico</h3>
+                <p class="skill-short">Analisar informações e questionar respostas.</p>
+                <div class="skill-detail">
+                    A IA escreve com confiança até quando está errada. Sem senso crítico, aceitamos informações falsas ou tendenciosas sem perceber.
+                </div>
+            </article>
+
+            <article class="skill-card" data-skill="memoria" tabindex="0">
+                <div class="skill-icon">🧠</div>
+                <h3>Memória</h3>
+                <p class="skill-short">Lembrar, conectar e aprender conteúdos.</p>
+                <div class="skill-detail">
+                    O aprendizado exige esforço mental. Terceirizar resumos e respostas reduz a retenção do conhecimento na memória de longo prazo.
+                </div>
+            </article>
+
+            <article class="skill-card" data-skill="autonomia" tabindex="0">
+                <div class="skill-icon">🧭</div>
+                <h3>Autonomia</h3>
+                <p class="skill-short">Tomar decisões por conta própria.</p>
+                <div class="skill-detail">
+                    Delegar pequenas escolhas todos os dias gera insegurança para decidir sozinho quando a tecnologia não está disponível.
+                </div>
+            </article>
+
+            <article class="skill-card" data-skill="resolucao" tabindex="0">
+                <div class="skill-icon">🧩</div>
+                <h3>Resolução de Problemas</h3>
+                <p class="skill-short">Enfrentar obstáculos e testar soluções.</p>
+                <div class="skill-detail">
+                    Errar faz parte de aprender. Pular direto para a resposta pronta elimina o processo que fortalece o raciocínio lógico.
+                </div>
+            </article>
+        </div>
+
+        <div class="actions-row center">
+            <button id="btn-to-simulation" class="btn btn-primary btn-lg">
+                Avançar para a Simulação do Futuro →
+            </button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: SIMULAÇÃO DO FUTURO -->
+    <section id="screen-simulation" class="screen">
+        <div class="section-header">
+            <span class="section-tag">Etapa 4 de 6</span>
+            <h2>Simulação do Futuro</h2>
+            <p>Escolha quanto você deixaria a IA participar das suas decisões nos próximos anos:</p>
+        </div>
+
+        <div class="sim-controls" role="group" aria-label="Nível de dependência da IA">
+            <button class="sim-btn" data-level="0">
+                <span class="sim-pct">0%</span>
+                <span class="sim-label">Faço tudo sozinho</span>
+            </button>
+            <button class="sim-btn" data-level="50">
+                <span class="sim-pct">50%</span>
+                <span class="sim-label">Uso quando preciso</span>
+            </button>
+            <button class="sim-btn" data-level="100">
+                <span class="sim-pct">100%</span>
+                <span class="sim-label">Deixo a IA fazer tudo</span>
+            </button>
+        </div>
+
+        <div id="sim-scenario-card" class="card sim-card hidden">
+            <div class="sim-header">
+                <span id="sim-badge" class="badge">Cenário Selecionado</span>
+                <h3 id="sim-title">Título do Cenário</h3>
+            </div>
+            <p id="sim-description" class="sim-description"></p>
+            <blockquote id="sim-quote" class="sim-quote"></blockquote>
+
+            <div class="meters-grid">
+                <div class="meter-item">
+                    <div class="meter-label"><span>Criatividade</span><span id="val-creativity">0%</span></div>
+                    <div class="meter-track"><div id="meter-creativity" class="meter-fill"></div></div>
+                </div>
+                <div class="meter-item">
+                    <div class="meter-label"><span>Pensamento Crítico</span><span id="val-critical">0%</span></div>
+                    <div class="meter-track"><div id="meter-critical" class="meter-fill"></div></div>
+                </div>
+                <div class="meter-item">
+                    <div class="meter-label"><span>Memória Ativa</span><span id="val-memory">0%</span></div>
+                    <div class="meter-track"><div id="meter-memory" class="meter-fill"></div></div>
+                </div>
+                <div class="meter-item">
+                    <div class="meter-label"><span>Autonomia Humana</span><span id="val-autonomy">0%</span></div>
+                    <div class="meter-track"><div id="meter-autonomy" class="meter-fill"></div></div>
+                </div>
+            </div>
+
+            <p id="sim-countdown" class="countdown-text hidden"></p>
+
+            <div class="actions-row center">
+                <button id="btn-to-reveal" class="btn btn-primary btn-lg">
+                    Ver o Resultado da Experiência →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 5: A REVIRAVOLTA (O SITE DEMONSTRA O PROBLEMA) -->
+    <section id="screen-reveal" class="screen">
+        <div class="section-header">
+            <span class="section-tag">Etapa 5 de 6</span>
+            <h2>O Experimento Invisível</h2>
+        </div>
+
+        <!-- Modo 1: A IA assumiu o controle -->
+        <div id="reveal-dependent" class="card reveal-card hidden">
+            <div class="reveal-alert">⚠️ ALERTA DE AUTOMAÇÃO</div>
+            <h3 class="reveal-headline">
+                “Você acabou de experimentar uma possível forma de dependência de IA.”
+            </h3>
+            <p class="reveal-text">
+                Percebeu o que aconteceu nos últimos minutos? Conforme você escolheu delegar tarefas para a tecnologia, este próprio site começou a reduzir suas opções, responder por você e avançar telas sozinho.
+            </p>
+            <div class="reveal-stats">
+                <div class="stat-box">
+                    <span id="reveal-ai-actions" class="stat-value">0</span>
+                    <span class="stat-label">vezes em que a IA decidiu por você</span>
+                </div>
+            </div>
+            <p class="reveal-reflection">
+                Na vida real, o processo é parecido: começa como praticidade, mas aos poucos cedemos o controle sem notar.
+            </p>
+        </div>
+
+        <!-- Modo 2: O visitante resistiu e manteve autonomia -->
+        <div id="reveal-autonomous" class="card reveal-card autonomous hidden">
+            <div class="reveal-alert safe">🛡️ AUTONOMIA PRESERVADA</div>
+            <h3 class="reveal-headline">
+                Você manteve o controle durante a experiência!
+            </h3>
+            <p class="reveal-text">
+                Este site tinha um mecanismo oculto: se você tivesse deixado a IA decidir muitas vezes, ele teria começado a preencher respostas e avançar sozinho sem pedir sua permissão.
+            </p>
+            <p class="reveal-reflection">
+                Quer sentir na prática como seria se você tivesse delegado tudo?
+            </p>
+            <div class="actions-row center">
+                <button id="btn-trigger-demo-takeover" class="btn btn-ai-tempt">
+                    ⚡ Ver o que acontece quando a IA assume o controle
+                </button>
+            </div>
+        </div>
+
+        <div class="actions-row center">
+            <button id="btn-to-vote" class="btn btn-primary btn-lg">
+                Participar da Votação Final →
+            </button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 6: VOTAÇÃO DOS VISITANTES (LOCALSTORAGE) -->
+    <section id="screen-vote" class="screen">
+        <div class="card">
+            <span class="tag">Etapa Final — Sua Opinião</span>
+            <h2>Depois dessa experiência, o que você acha da IA?</h2>
+            <p>Escolha a opção que mais representa sua visão. Os resultados ficam salvos para todos os visitantes da feira.</p>
+
+            <div id="vote-options" class="options-list">
+                <button type="button" class="option-btn vote-btn" data-vote="ajuda">
+                    A IA ajuda muito e devemos aproveitar ao máximo
+                </button>
+                <button type="button" class="option-btn vote-btn" data-vote="equilibrio">
+                    Precisamos de equilíbrio: usar como ferramenta, sem deixar de pensar
+                </button>
+                <button type="button" class="option-btn vote-btn" data-vote="dependencia">
+                    Estamos ficando dependentes demais e perdendo habilidades
+                </button>
+            </div>
+
+            <p id="vote-feedback" class="feedback-box hidden"></p>
+
+            <div id="vote-results" class="vote-results">
+                <h3>Resultado da Feira (<span id="vote-total-count">0 votos registrados</span>)</h3>
+
+                <div class="metric-row">
+                    <div class="metric-header">
+                        <span>A IA ajuda muito</span>
+                        <strong id="vote-pct-ajuda">0%</strong>
+                    </div>
+                    <div class="metric-track">
+                        <div id="vote-bar-ajuda" class="metric-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-header">
+                        <span>Uso equilibrado</span>
+                        <strong id="vote-pct-equilibrio">0%</strong>
+                    </div>
+                    <div class="metric-track">
+                        <div id="vote-bar-equilibrio" class="metric-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-header">
+                        <span>Risco de dependência</span>
+                        <strong id="vote-pct-dependencia">0%</strong>
+                    </div>
+                    <div class="metric-track">
+                        <div id="vote-bar-dependencia" class="metric-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <button type="button" id="btn-restart" class="btn-primary">
+                    Reiniciar para o próximo visitante
+                </button>
+                <button type="button" id="btn-reset-votes" class="btn-secondary">
+                    Zerar votos
+                </button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Rodapé discreto com controle da equipe da feira -->
+<footer class="site-footer">
+    <span>Projeto Interativo — IA Degenerativa</span>
+    <button id="btn-reset-votes" class="btn-footer-reset" title="Zerar contagem de votos salvos neste computador">
+        ⚙ Resetar votos da feira
+    </button>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
